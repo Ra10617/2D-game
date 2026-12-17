@@ -717,7 +717,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &570956012
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1968,7 +1968,6 @@ GameObject:
   - component: {fileID: 1668873604}
   - component: {fileID: 1668873603}
   - component: {fileID: 1668873608}
-  - component: {fileID: 1668873607}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -2060,28 +2059,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &1668873607
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1668873602}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 73398d9863c73b9498388288a850ea63, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UpgradeRewardView
-  panel: {fileID: 570956011}
-  heading: {fileID: 0}
-  buttons:
-  - {fileID: 6875621981386995227}
-  - {fileID: 2050460350}
-  - {fileID: 1715822563}
-  labels:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
 --- !u!114 &1668873608
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2094,14 +2071,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29a1fcaa726821b44a60acae30b3da63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelUpRewardController
-  experience: {fileID: 2135526025}
+  gameManager: {fileID: 1704421428}
   player: {fileID: 2135526021}
-  movement: {fileID: 2135526020}
+  upgradeStats: {fileID: 2135526026}
+  levelUpPanel: {fileID: 570956011}
+  choiceCards:
+  - {fileID: 6875621981386995230}
+  - {fileID: 2050460353}
+  - {fileID: 1715822563}
+  pendingCountText: {fileID: 0}
   rewards:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  view: {fileID: 1668873607}
+  - {fileID: 11400000, guid: 4d2c0204706f9c347a0354123d92b008, type: 2}
+  - {fileID: 11400000, guid: 4248f4afd2d9569479a9676821cddba4, type: 2}
+  - {fileID: 11400000, guid: 4864505ef2bbb394896f140848867b80, type: 2}
 --- !u!1 &1704421427
 GameObject:
   m_ObjectHideFlags: 0
@@ -2236,7 +2218,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_AnchorMin.x
@@ -2244,7 +2226,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_SizeDelta.x
@@ -2284,11 +2266,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 1250
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -375
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2318,15 +2300,15 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1715822563 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5070027387597717030, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
+  m_CorrespondingSourceObject: {fileID: 3272323921153296068, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
   m_PrefabInstance: {fileID: 1715822561}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 22265b2da83370a44bca6b7041af6595, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeRewardCard
 --- !u!1 &1798792488
 GameObject:
   m_ObjectHideFlags: 0
@@ -2693,7 +2675,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_AnchorMin.x
@@ -2701,7 +2683,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_SizeDelta.x
@@ -2741,11 +2723,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 750
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -375
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2773,17 +2755,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
   m_PrefabInstance: {fileID: 2050460348}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2050460350 stripped
+--- !u!114 &2050460353 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5070027387597717030, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
+  m_CorrespondingSourceObject: {fileID: 3272323921153296068, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
   m_PrefabInstance: {fileID: 2050460348}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 22265b2da83370a44bca6b7041af6595, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeRewardCard
 --- !u!1 &2115749853
 GameObject:
   m_ObjectHideFlags: 0
@@ -2876,6 +2858,7 @@ GameObject:
   - component: {fileID: 2135526023}
   - component: {fileID: 2135526024}
   - component: {fileID: 2135526025}
+  - component: {fileID: 2135526026}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -3051,6 +3034,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerExperience
   firstLevelRequirement: 5
+--- !u!114 &2135526026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2135526015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d44eb7d1e5ab0c42ab0ad8065f8d924, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerUpgradeStats
 --- !u!1001 &6875621981386995225
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3073,7 +3068,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_AnchorMin.x
@@ -3081,7 +3076,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_SizeDelta.x
@@ -3121,11 +3116,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -375
       objectReference: {fileID: 0}
     - target: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3153,17 +3148,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5549639521059287226, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
   m_PrefabInstance: {fileID: 6875621981386995225}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6875621981386995227 stripped
+--- !u!114 &6875621981386995230 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5070027387597717030, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
+  m_CorrespondingSourceObject: {fileID: 3272323921153296068, guid: e5daf1afba8790d4c9d4894d2193f9a3, type: 3}
   m_PrefabInstance: {fileID: 6875621981386995225}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 22265b2da83370a44bca6b7041af6595, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeRewardCard
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
